@@ -6,5 +6,6 @@
     "target-pointer-width": 64,
     "target-c-int-width": 32,
     "os": "none",
-    "executables": true
+    "executables": true,
+    "panic-strategy": "abort",
 }
