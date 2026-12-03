@@ -8,4 +8,6 @@
     "os": "none",
     "executables": true,
     "panic-strategy": "abort",
+    "linker-flavor": "ld.lld",
+    "linker": "rust-lld",
 }
