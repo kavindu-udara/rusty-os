@@ -12,5 +12,5 @@
     "linker": "rust-lld",
     "disable-redzone": true,
     "features": "-mmx,-sse,+soft-float",
-    "rustc-abi": "softfloat",
+    "rustc-abi": "softfloat"
 }
