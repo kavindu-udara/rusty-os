@@ -26,6 +26,7 @@ pub fn exit_qemu(exit_code: QemuExitCode) {
 }
 
 /// This function called on panic.
+#[cfg(not(test))]
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
     println!("{}", info);
@@ -52,6 +53,15 @@ pub fn test_runner(tests: &[&dyn Fn()]) {
     }
 
     exit_qemu(QemuExitCode::Success);
+}
+
+#[cfg(test)]
+#[panic_handler]
+fn panic(info: &PanicInfo) -> ! {
+    serial_println!("[failed]\n");
+    serial_println!("Error: {}\n", info);
+    exit_qemu(QemuExitCode::Failed);
+    loop {}
 }
 
 #[test_case]
