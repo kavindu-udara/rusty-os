@@ -6,6 +6,7 @@
 
 use core::panic::PanicInfo;
 
+mod serial;
 mod vga_buffer;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
