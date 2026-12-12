@@ -11,7 +11,7 @@ panic = "abort"
 
 [[bin]]
 name = "rusty_os"
-test = false
+test = true
 bench = false
 
 [dependencies]
