@@ -54,7 +54,7 @@ where
     T: Fn(),
 {
     fn run(&self) {
-        serial_println!("{}...\t", core::any::type_name::<T>());
+        serial_print!("{}...\t", core::any::type_name::<T>());
         self();
         serial_println!("[ok]");
     }
@@ -82,4 +82,9 @@ fn panic(info: &PanicInfo) -> ! {
 #[test_case]
 fn trivial_assertion() {
     assert_eq!(1, 1);
+}
+
+#[test_case]
+fn test_println_simple() {
+    println!("test_println_simple output");
 }
