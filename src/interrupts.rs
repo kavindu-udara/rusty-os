@@ -10,8 +10,6 @@ lazy_static! {
     };
 }
 
-static mut IDT: InterruptDescriptorTable = InterruptDescriptorTable::new();
-
 pub fn init_idt() {
     unsafe {
         IDT.load();
